@@ -2355,7 +2355,6 @@ export type Database = {
         Args: { p_user_id: string }
         Returns: Database["public"]["Enums"]["organization_role"]
       }
-      get_user_total_points: { Args: { id: string }; Returns: number }
       get_weekly_detail_by_week: {
         Args: { week_number?: number }
         Returns: Json
@@ -2368,7 +2367,6 @@ export type Database = {
         Args: { program_day: number }
         Returns: Json
       }
-      get_workouts_historic: { Args: never; Returns: Json }
       handle_initial_page: { Args: never; Returns: Json }
       hijack_first_day_find_first_exercises: {
         Args: { p_schedule: Json[]; p_total_weeks: number }
@@ -2445,33 +2443,6 @@ export type Database = {
       test_mark_exercise_as_completed: {
         Args: { exercise_id_param: number; p_date?: string }
         Returns: Json
-      }
-      test_workout_schedule_extraction: {
-        Args: { p_schedule_id: string }
-        Returns: {
-          extracted_exercise_template_counts: Json
-          extracted_exercise_template_ids: string[]
-          extracted_group_counts: Json
-          extracted_group_ids: string[]
-          first_day_exercises: Json
-          first_day_sample: Json
-          first_week_sample: Json
-          is_draft: boolean
-          manual_count_exercise_templates: number
-          manual_count_groups: number
-          manual_found_exercise_template_ids: string[]
-          manual_found_group_ids: string[]
-          schedule: Json[]
-          schedule_hash: string
-          schedule_id: string
-          stored_exercise_template_counts: Json
-          stored_exercise_template_ids: string[]
-          stored_group_counts: Json
-          stored_group_ids: string[]
-          update_sql: string
-          values_match: boolean
-          week_count: number
-        }[]
       }
       update_workout_schedule_references: {
         Args: { p_schedule_id: string }
